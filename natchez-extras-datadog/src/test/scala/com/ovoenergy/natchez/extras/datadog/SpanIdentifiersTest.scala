@@ -45,7 +45,7 @@ class SpanIdentifiersTest extends CatsEffectSuite {
     for {
       ids      <- SpanIdentifiers.create[IO].map(SpanIdentifiers.toKernel)
       ddSpanId <- IO.fromOption(ids.toHeaders.get(ci"X-Trace-Id"))(new Exception("Missing X-Trace-Id"))
-      b3SpanId <- IO.fromOption(ids.toHeaders.get(ci"X-B3-Trace-Id"))(new Exception("Missing X-B3-Trace-Id"))
+      b3SpanId <- IO.fromOption(ids.toHeaders.get(ci"X-B3-TraceId"))(new Exception("Missing X-B3-Trace-Id"))
     } yield {
       val ddULong = UnsignedLong.fromString(ddSpanId, 10)
       val b3ULong = UnsignedLong.fromString(b3SpanId, 16)
@@ -57,7 +57,7 @@ class SpanIdentifiersTest extends CatsEffectSuite {
     for {
       ids      <- SpanIdentifiers.create[IO].map(SpanIdentifiers.toKernel)
       ddSpanId <- IO.fromOption(ids.toHeaders.get(ci"X-Parent-Id"))(new Exception("Missing X-Parent-Id"))
-      b3SpanId <- IO.fromOption(ids.toHeaders.get(ci"X-B3-Span-Id"))(new Exception("Missing X-B3-Span-Id"))
+      b3SpanId <- IO.fromOption(ids.toHeaders.get(ci"X-B3-SpanId"))(new Exception("Missing X-B3-Span-Id"))
     } yield {
       val ddULong = UnsignedLong.fromString(ddSpanId, 10)
       val b3ULong = UnsignedLong.fromString(b3SpanId, 16)

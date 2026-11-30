@@ -32,17 +32,17 @@ object TraceHeaders {
       unsignedLong(ci"X-Parent-Id", radix = 10).imap(`X-Parent-Id`.apply)(_.value)
   }
 
-  case class `X-B3-Span-Id`(value: UnsignedLong)
+  case class `X-B3-SpanId`(value: UnsignedLong)
 
-  object `X-B3-Span-Id` {
-    implicit val header: SingleHeader[`X-B3-Span-Id`] =
-      unsignedLong(ci"X-B3-Span-Id", radix = 16).imap(`X-B3-Span-Id`.apply)(_.value).transform(_.take(16))
+  object `X-B3-SpanId` {
+    implicit val header: SingleHeader[`X-B3-SpanId`] =
+      unsignedLong(ci"X-B3-SpanId", radix = 16).imap(`X-B3-SpanId`.apply)(_.value).transform(_.take(16))
   }
 
-  case class `X-B3-Trace-Id`(value: UnsignedLong)
+  case class `X-B3-TraceId`(value: UnsignedLong)
 
-  object `X-B3-Trace-Id` {
-    implicit val header: SingleHeader[`X-B3-Trace-Id`] =
-      unsignedLong(ci"X-B3-Trace-Id", radix = 16).imap(`X-B3-Trace-Id`.apply)(_.value).transform(_.take(16))
+  object `X-B3-TraceId` {
+    implicit val header: SingleHeader[`X-B3-TraceId`] =
+      unsignedLong(ci"X-B3-TraceId", radix = 16).imap(`X-B3-TraceId`.apply)(_.value).transform(_.take(16))
   }
 }
