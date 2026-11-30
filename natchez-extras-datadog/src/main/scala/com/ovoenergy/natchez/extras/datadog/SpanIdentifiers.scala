@@ -42,10 +42,10 @@ object SpanIdentifiers {
     option.fold(UnsignedLong.random)(Sync[F].pure)
 
   private def traceId[F[_]: Sync](headers: Headers): F[UnsignedLong] =
-    orRandom(headers.get[`X-Trace-Id`].map(_.value).orElse(headers.get[`X-B3-Trace-Id`].map(_.value)))
+    orRandom(headers.get[`X-Trace-Id`].map(_.value).orElse(headers.get[`X-B3-TraceId`].map(_.value)))
 
   private def parentId(headers: Headers): Option[UnsignedLong] =
-    headers.get[`X-Parent-Id`].map(_.value).orElse(headers.get[`X-B3-Span-Id`].map(_.value))
+    headers.get[`X-Parent-Id`].map(_.value).orElse(headers.get[`X-B3-SpanId`].map(_.value))
 
   /**
    * Build span identifiers from HTTP headers provided by a client,
@@ -67,8 +67,8 @@ object SpanIdentifiers {
       Headers(
         `X-Trace-Id`(ids.traceId),
         `X-Parent-Id`(ids.spanId),
-        `X-B3-Trace-Id`(ids.traceId),
-        `X-B3-Span-Id`(ids.spanId),
+        `X-B3-TraceId`(ids.traceId),
+        `X-B3-SpanId`(ids.spanId),
         "X-Trace-Token" -> ids.traceToken
       ).headers.map(r => r.name -> r.value).toMap
     )
