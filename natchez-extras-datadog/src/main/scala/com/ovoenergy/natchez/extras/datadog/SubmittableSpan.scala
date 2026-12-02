@@ -5,11 +5,11 @@ import cats.effect.Clock
 import cats.effect.kernel.Resource.ExitCase
 import cats.syntax.apply._
 import com.ovoenergy.natchez.extras.datadog.DatadogTags.{forThrowable, SpanType}
-import com.ovoenergy.natchez.extras.datadog.data.UnsignedLong
 import io.circe.Encoder.encodeString
 import io.circe.{Decoder, Encoder}
 import natchez.TraceValue
 import natchez.TraceValue.StringValue
+import com.ovoenergy.natchez.extras.datadog.data.UnsignedBigInt
 
 /**
  * This is the type we need to send to the Datadog agent
@@ -17,15 +17,15 @@ import natchez.TraceValue.StringValue
  * with tags, hence this being its own file now
  */
 case class SubmittableSpan(
-  traceId: UnsignedLong,
-  spanId: UnsignedLong,
+  traceId: UnsignedBigInt.Lower64Bit,
+  spanId: UnsignedBigInt.Lower64Bit,
   name: String,
   service: String,
   resource: String,
   `type`: Option[SpanType],
   start: Long,
   duration: Long,
-  parentId: Option[UnsignedLong],
+  parentId: Option[UnsignedBigInt.Lower64Bit],
   error: Option[Int],
   meta: Map[String, String],
   metrics: Map[String, Double]
@@ -157,16 +157,25 @@ object SubmittableSpan {
       span.ids.get,
       Clock[F].realTime
     ).mapN { case (meta, ids, end) =>
-      val transformedMeta = transformTags(meta, exitCase, ids.traceToken)
+      val traceIdUpper64Bit = ids.traceId.toUpper64Bit
+      val transformedMeta =
+        transformTags(meta, exitCase, ids.traceToken) ++
+          Option
+            .when(traceIdUpper64Bit.value != 0)(
+              "_dd.p.tid" -> traceIdUpper64Bit.value.toString(10)
+            )
+            .toList
+            .toMap
+
       SubmittableSpan(
-        traceId = ids.traceId,
-        spanId = ids.spanId,
+        traceId = ids.traceId.toLower64Bit,
+        spanId = ids.spanId.toLower64Bit,
         name = span.names.name,
         service = span.names.service,
         resource = span.names.resource,
         start = span.start,
         duration = end.toNanos - span.start,
-        parentId = ids.parentId,
+        parentId = ids.parentId.map(_.toLower64Bit),
         error = Option.when(isError(exitCase) || hasErrorMessageInMeta(transformedMeta))(1),
         `type` = inferSpanType(meta),
         metrics = ids.parentId.fold(spanMetrics)(_ => Map.empty),

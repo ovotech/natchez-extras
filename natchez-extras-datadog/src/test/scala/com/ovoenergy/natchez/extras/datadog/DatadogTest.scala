@@ -15,6 +15,8 @@ import org.typelevel.ci.CIStringSyntax
 
 import scala.concurrent.duration._
 import natchez.Kernel
+import com.ovoenergy.natchez.extras.datadog.data.TraceId
+import com.ovoenergy.natchez.extras.datadog.data.Radix
 
 /**
  * This tests both the datadog span code itself and the submission of metrics over HTTP
@@ -209,4 +211,29 @@ class DatadogTest extends CatsEffectSuite {
       )
     }
   }
+
+  test("A 128 bit trace id is reported as 2 x 64bit parts") {
+    val hexTraceIdStr = "94506742acf92e594a4aa6b059424c91"
+    val traceId = TraceId.fromString(hexTraceIdStr, Radix.Hex).toOption.get
+    for {
+      res <- run(
+        _.continueOrElseRoot(
+          "bar",
+          Kernel(
+            Map(
+              ci"x-b3-traceid" -> hexTraceIdStr
+            )
+          )
+        )
+          .use(_ => IO.unit)
+      )
+      spans <- res.flatTraverse(_.as[List[List[SubmittableSpan]]]).map(_.flatten)
+    } yield {
+      println(traceId.toLower64Bit.value)
+      println(traceId.toUpper64Bit.value)
+      assertEquals(spans.head.traceId, traceId.toLower64Bit)
+      assertEquals(spans.head.meta.get("_dd.p.tid"), Some(traceId.toUpper64Bit.value.toString(10)))
+    }
+  }
+
 }
