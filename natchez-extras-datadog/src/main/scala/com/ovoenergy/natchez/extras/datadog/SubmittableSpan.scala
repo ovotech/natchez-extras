@@ -5,11 +5,12 @@ import cats.effect.Clock
 import cats.effect.kernel.Resource.ExitCase
 import cats.syntax.apply._
 import com.ovoenergy.natchez.extras.datadog.DatadogTags.{forThrowable, SpanType}
-import com.ovoenergy.natchez.extras.datadog.data.UnsignedLong
 import io.circe.Encoder.encodeString
 import io.circe.{Decoder, Encoder}
 import natchez.TraceValue
 import natchez.TraceValue.StringValue
+import com.ovoenergy.natchez.extras.datadog.data.TraceId
+import com.ovoenergy.natchez.extras.datadog.data.SpanId
 
 /**
  * This is the type we need to send to the Datadog agent
@@ -17,15 +18,15 @@ import natchez.TraceValue.StringValue
  * with tags, hence this being its own file now
  */
 case class SubmittableSpan(
-  traceId: UnsignedLong,
-  spanId: UnsignedLong,
+  traceId: TraceId,
+  spanId: SpanId,
   name: String,
   service: String,
   resource: String,
   `type`: Option[SpanType],
   start: Long,
   duration: Long,
-  parentId: Option[UnsignedLong],
+  parentId: Option[SpanId],
   error: Option[Int],
   meta: Map[String, String],
   metrics: Map[String, Double]

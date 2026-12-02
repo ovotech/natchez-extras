@@ -2,10 +2,11 @@ package com.ovoenergy.natchez.extras.datadog
 
 import cats.effect.IO
 import com.ovoenergy.natchez.extras.datadog.SpanIdentifiers._
-import com.ovoenergy.natchez.extras.datadog.data.UnsignedLong
+import com.ovoenergy.natchez.extras.datadog.data.{SpanId, TraceId}
 import munit.CatsEffectSuite
 import natchez.Kernel
 import org.typelevel.ci._
+import com.ovoenergy.natchez.extras.datadog.data.Radix
 
 class SpanIdentifiersTest extends CatsEffectSuite {
 
@@ -43,13 +44,13 @@ class SpanIdentifiersTest extends CatsEffectSuite {
 
   test("toKernel should output hex-encoded B3 Trace IDs alongside decimal encoded Datadog IDs") {
     for {
-      ids      <- SpanIdentifiers.create[IO].map(SpanIdentifiers.toKernel)
-      ddSpanId <- IO.fromOption(ids.toHeaders.get(ci"X-Trace-Id"))(new Exception("Missing X-Trace-Id"))
-      b3SpanId <- IO.fromOption(ids.toHeaders.get(ci"X-B3-TraceId"))(new Exception("Missing X-B3-Trace-Id"))
+      ids       <- SpanIdentifiers.create[IO].map(SpanIdentifiers.toKernel)
+      ddTraceId <- IO.fromOption(ids.toHeaders.get(ci"X-Trace-Id"))(new Exception("Missing X-Trace-Id"))
+      b3TraceId <- IO.fromOption(ids.toHeaders.get(ci"X-B3-TraceId"))(new Exception("Missing X-B3-TraceId"))
     } yield {
-      val ddULong = UnsignedLong.fromString(ddSpanId, 10)
-      val b3ULong = UnsignedLong.fromString(b3SpanId, 16)
-      assertEquals(ddULong, b3ULong)
+      val ddUBigInt = TraceId.fromString(ddTraceId, Radix.Decimal).map(_.bigInt)
+      val b3UBigInt = TraceId.fromString(b3TraceId, Radix.Hex).map(_.bigInt)
+      assertEquals(ddUBigInt, b3UBigInt)
     }
   }
 
@@ -57,11 +58,11 @@ class SpanIdentifiersTest extends CatsEffectSuite {
     for {
       ids      <- SpanIdentifiers.create[IO].map(SpanIdentifiers.toKernel)
       ddSpanId <- IO.fromOption(ids.toHeaders.get(ci"X-Parent-Id"))(new Exception("Missing X-Parent-Id"))
-      b3SpanId <- IO.fromOption(ids.toHeaders.get(ci"X-B3-SpanId"))(new Exception("Missing X-B3-Span-Id"))
+      b3SpanId <- IO.fromOption(ids.toHeaders.get(ci"X-B3-SpanId"))(new Exception("Missing X-B3-SpanId"))
     } yield {
-      val ddULong = UnsignedLong.fromString(ddSpanId, 10)
-      val b3ULong = UnsignedLong.fromString(b3SpanId, 16)
-      assertEquals(ddULong, b3ULong)
+      val ddUBigInt = SpanId.fromString(ddSpanId, Radix.Decimal).map(_.bigInt)
+      val b3UBigInt = SpanId.fromString(b3SpanId, Radix.Hex).map(_.bigInt)
+      assertEquals(ddUBigInt, b3UBigInt)
     }
   }
 }
