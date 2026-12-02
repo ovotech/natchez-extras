@@ -2,10 +2,12 @@ package com.ovoenergy.natchez.extras.datadog.headers
 
 import cats.Invariant
 import cats.syntax.either._
-import com.ovoenergy.natchez.extras.datadog.data.UnsignedLong
 import org.http4s.Header.Single
 import org.http4s.{Header, ParseFailure}
 import org.typelevel.ci.CIString
+import com.ovoenergy.natchez.extras.datadog.data.TraceId
+import com.ovoenergy.natchez.extras.datadog.data.SpanId
+import com.ovoenergy.natchez.extras.datadog.data.Radix
 
 /**
  * Some additional instances for HTTP4s headers
@@ -16,18 +18,40 @@ object HeaderInstances {
   type SingleHeader[A] = Header[A, Single]
 
   /**
-   * Parse a header value from a string into an unsigned long,
+   * Parse a header value from a string into a TraceId,
    * The radix allows both decimal and hex encoded longs to be parsed
    */
-  def unsignedLong(headerName: CIString, radix: Int): SingleHeader[UnsignedLong] =
-    new SingleHeader[UnsignedLong] {
+  def traceId(headerName: CIString, radix: Radix): SingleHeader[TraceId] =
+    new SingleHeader[TraceId] {
       def name: CIString =
         headerName
-      def value(a: UnsignedLong): String =
-        a.toString(radix)
-      def parse(headerValue: String): Either[ParseFailure, UnsignedLong] =
-        UnsignedLong.fromString(headerValue, radix).leftMap { _ =>
-          ParseFailure("", s"Failed to parse $headerName as unsigned long")
+      def value(a: TraceId): String =
+        radix match {
+          case Radix.Decimal => a.toUnsignedString
+          case Radix.Hex     => a.toUnsignedHexString
+        }
+      def parse(headerValue: String): Either[ParseFailure, TraceId] =
+        TraceId.fromString(headerValue, radix).leftMap { _ =>
+          ParseFailure("", s"Failed to parse $headerName as trace id")
+        }
+    }
+
+  /**
+   * Parse a header value from a string into a SpanId,
+   * The radix allows both decimal and hex encoded longs to be parsed
+   */
+  def spanId(headerName: CIString, radix: Radix): SingleHeader[SpanId] =
+    new SingleHeader[SpanId] {
+      def name: CIString =
+        headerName
+      def value(a: SpanId): String =
+        radix match {
+          case Radix.Decimal => a.toUnsignedString
+          case Radix.Hex     => a.toUnsignedHexString
+        }
+      def parse(headerValue: String): Either[ParseFailure, SpanId] =
+        SpanId.fromString(headerValue, radix).leftMap { _ =>
+          ParseFailure("", s"Failed to parse $headerName as span id")
         }
     }
 
