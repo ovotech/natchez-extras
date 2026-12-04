@@ -1,5 +1,8 @@
 package com.ovoenergy.natchez.extras.slf4j
 
+import java.net.URI
+import java.util.UUID.randomUUID
+
 import cats.Monad
 import cats.data.OptionT
 import cats.effect.kernel.Resource.ExitCase
@@ -7,13 +10,9 @@ import cats.effect.{Ref, Resource, Sync}
 import cats.syntax.flatMap._
 import cats.syntax.functor._
 import natchez.TraceValue.StringValue
-import natchez.{Kernel, Span, TraceValue}
+import natchez.{Kernel, Span, Tags, TraceValue}
 import org.slf4j.{Logger, LoggerFactory, MDC}
 import org.typelevel.ci.CIStringSyntax
-
-import java.net.URI
-import java.util.UUID.randomUUID
-import natchez.Tags
 
 case class Slf4jSpan[F[_]: Sync](
   mdc: Ref[F, Map[String, TraceValue]],

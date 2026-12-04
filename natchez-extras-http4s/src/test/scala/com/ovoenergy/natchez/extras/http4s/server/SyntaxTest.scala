@@ -3,8 +3,8 @@ package com.ovoenergy.natchez.extras.http4s.server
 import cats.effect.IO
 import com.ovoenergy.natchez.extras.http4s.server.syntax._
 import munit.CatsEffectSuite
-import org.http4s.Status.{InsufficientStorage, Ok}
 import org.http4s.{HttpApp, HttpRoutes, Request, Response}
+import org.http4s.Status.{InsufficientStorage, Ok}
 
 class SyntaxTest extends CatsEffectSuite {
 

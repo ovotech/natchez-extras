@@ -1,12 +1,12 @@
 package com.ovoenergy.natchez.extras.combine
 
+import java.net.URI
+
 import cats.data.OptionT
 import cats.effect.{Resource, Sync}
 import cats.syntax.apply._
 import cats.syntax.functor._
 import natchez.{EntryPoint, Kernel, Span, TraceValue}
-
-import java.net.URI
 
 /**
  * Given to separate tracing integrations combine them by calling each one of them

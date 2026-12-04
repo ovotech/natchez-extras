@@ -27,7 +27,7 @@ ThisBuild / sonatypeRepository := Sonatype.sonatypeCentralHost
 
 ThisBuild / publishTo := {
   sys.env.get("PUBLISH_TO_REGISTRY") match {
-    case Some("sonatype") => sonatypePublishToBundle.value
+    case Some("sonatype")      => sonatypePublishToBundle.value
     case Some("github") | None =>
       Some("GitHub Package Registry" at s"https://maven.pkg.github.com/ovotech/natchez-extras")
     case Some(r) => throw new IllegalArgumentException(s"unknown registry: $r")
@@ -53,27 +53,31 @@ ThisBuild / credentials ++= (
     (for {
       user <- sys.env.get("SONATYPE_USERNAME")
       pass <- sys.env.get("SONATYPE_PASSWORD")
-    } yield Credentials("Sonatype Nexus Repository Manager", Sonatype.sonatypeCentralHost, user, pass)).orElse {
-      val credentialsFile = Path.userHome / ".sbt" / ".sonatype_credentials"
-      if (new File(credentialsFile.toString()).exists()) Some(Credentials(credentialsFile))
-      else None
-    }
+    } yield Credentials("Sonatype Nexus Repository Manager", Sonatype.sonatypeCentralHost, user, pass))
+      .orElse {
+        val credentialsFile = Path.userHome / ".sbt" / ".sonatype_credentials"
+        if (new File(credentialsFile.toString()).exists()) Some(Credentials(credentialsFile))
+        else None
+      }
   )
 ).flatten
 
 val common = Seq(
+  semanticdbEnabled := true,
+  semanticdbVersion := scalafixSemanticdb.revision,
   Test / fork := true,
   // The key is ised by sbt-git, despite the misleading lint warning, hence the Invisible Keyrank
-  git.useGitDescribe.withRank(KeyRanks.Invisible) := true,  
+  git.useGitDescribe.withRank(KeyRanks.Invisible) := true,
   usePgpKeyHex("E71D99CFF3D96821F3FB612490019D40886E2FB3"),
   publishMavenStyle := true,
   libraryDependencies ++= {
     CrossVersion.partialVersion(scalaVersion.value) match {
-      case Some((2, 13)) => Seq(
-        compilerPlugin("com.olegpy" %% "better-monadic-for" % "0.3.1"),
-        compilerPlugin("org.typelevel" % "kind-projector" % "0.13.4" cross CrossVersion.full),
-      )
-      case _             => Seq.empty
+      case Some((2, 13)) =>
+        Seq(
+          compilerPlugin("com.olegpy" %% "better-monadic-for" % "0.3.1"),
+          compilerPlugin("org.typelevel" % "kind-projector" % "0.13.4" cross CrossVersion.full)
+        )
+      case _ => Seq.empty
     }
   },
   scalacOptions ++= {
@@ -89,7 +93,7 @@ val common = Seq(
     "org.scalacheck" %% "scalacheck" % "1.19.0" % Test,
     "org.typelevel" %% "munit-cats-effect" % "2.1.0" % Test,
     "org.typelevel" %% "scalacheck-effect-munit" % "2.1.0-RC1" % Test
-  ),
+  )
 )
 
 lazy val metricsCommon = projectMatrix
@@ -117,10 +121,10 @@ lazy val natchezDatadog = projectMatrix
     settings = List(
       name := "natchez-extras-datadog",
       libraryDependencies ++= Seq(
-          "org.http4s" %% "http4s-dsl" % http4sMilestoneVersion,
-          "org.http4s" %% "http4s-circe" % http4sMilestoneVersion,
-          "org.http4s" %% "http4s-client" % http4sMilestoneVersion
-        )
+        "org.http4s" %% "http4s-dsl" % http4sMilestoneVersion,
+        "org.http4s" %% "http4s-circe" % http4sMilestoneVersion,
+        "org.http4s" %% "http4s-client" % http4sMilestoneVersion
+      )
     )
   )
   .customRow(
@@ -129,22 +133,22 @@ lazy val natchezDatadog = projectMatrix
     settings = List(
       name := "natchez-extras-datadog-stable",
       libraryDependencies ++= Seq(
-          "org.http4s" %% "http4s-dsl" % http4sStableVersion,
-          "org.http4s" %% "http4s-circe" % http4sStableVersion,
-          "org.http4s" %% "http4s-client" % http4sStableVersion
-        )
+        "org.http4s" %% "http4s-dsl" % http4sStableVersion,
+        "org.http4s" %% "http4s-circe" % http4sStableVersion,
+        "org.http4s" %% "http4s-client" % http4sStableVersion
+      )
     )
   )
   .enablePlugins(GitVersioning)
   .settings(common)
   .settings(
     libraryDependencies ++= Seq(
-        "org.tpolecat" %% "natchez-core" % natchezVersion,
-        "io.circe" %% "circe-core" % circeVersion,
-        "io.circe" %% "circe-generic" % circeVersion,
-        "io.circe" %% "circe-parser" % circeVersion,
-        "org.slf4j" % "slf4j-api" % slf4jVersion
-      )
+      "org.tpolecat" %% "natchez-core" % natchezVersion,
+      "io.circe" %% "circe-core" % circeVersion,
+      "io.circe" %% "circe-generic" % circeVersion,
+      "io.circe" %% "circe-parser" % circeVersion,
+      "org.slf4j" % "slf4j-api" % slf4jVersion
+    )
   )
 
 lazy val natchezSlf4j = projectMatrix
@@ -168,9 +172,9 @@ lazy val natchezHttp4s = projectMatrix
     settings = List(
       name := "natchez-extras-http4s",
       libraryDependencies ++= Seq(
-          "org.http4s" %% "http4s-dsl" % http4sMilestoneVersion,
-          "org.http4s" %% "http4s-client" % http4sMilestoneVersion
-        )
+        "org.http4s" %% "http4s-dsl" % http4sMilestoneVersion,
+        "org.http4s" %% "http4s-client" % http4sMilestoneVersion
+      )
     )
   )
   .customRow(
@@ -179,9 +183,9 @@ lazy val natchezHttp4s = projectMatrix
     settings = List(
       name := "natchez-extras-http4s-stable",
       libraryDependencies ++= Seq(
-          "org.http4s" %% "http4s-dsl" % http4sStableVersion,
-          "org.http4s" %% "http4s-client" % http4sStableVersion
-        )
+        "org.http4s" %% "http4s-dsl" % http4sStableVersion,
+        "org.http4s" %% "http4s-client" % http4sStableVersion
+      )
     )
   )
   .dependsOn(natchezTestkit)
@@ -189,8 +193,8 @@ lazy val natchezHttp4s = projectMatrix
   .settings(common)
   .settings(
     libraryDependencies ++= Seq(
-        "org.tpolecat" %% "natchez-core" % natchezVersion
-      )
+      "org.tpolecat" %% "natchez-core" % natchezVersion
+    )
   )
 
 lazy val natchezLog4Cats = projectMatrix
@@ -200,9 +204,9 @@ lazy val natchezLog4Cats = projectMatrix
   .settings(common :+ (name := "natchez-extras-log4cats"))
   .settings(
     libraryDependencies ++= Seq(
-        "org.tpolecat" %% "natchez-core" % natchezVersion,
-        "org.typelevel" %% "log4cats-core" % log4catsVersion
-      )
+      "org.tpolecat" %% "natchez-core" % natchezVersion,
+      "org.typelevel" %% "log4cats-core" % log4catsVersion
+    )
   )
 
 lazy val natchezTestkit = projectMatrix
@@ -212,8 +216,8 @@ lazy val natchezTestkit = projectMatrix
   .settings(common :+ (name := "natchez-extras-testkit"))
   .settings(
     libraryDependencies ++= Seq(
-        "org.tpolecat" %% "natchez-core" % natchezVersion
-      )
+      "org.tpolecat" %% "natchez-core" % natchezVersion
+    )
   )
 
 lazy val natchezFs2 = projectMatrix
@@ -237,10 +241,10 @@ lazy val natchezDoobie = projectMatrix
   .settings(common :+ (name := "natchez-extras-doobie"))
   .settings(
     libraryDependencies ++= Seq(
-        "org.tpolecat" %% "natchez-core" % natchezVersion,
-        "org.tpolecat" %% "doobie-core" % doobieVersion,
-        "org.tpolecat" %% "doobie-h2" % doobieVersion % Test
-      )
+      "org.tpolecat" %% "natchez-core" % natchezVersion,
+      "org.tpolecat" %% "doobie-core" % doobieVersion,
+      "org.tpolecat" %% "doobie-h2" % doobieVersion % Test
+    )
   )
   .dependsOn(core)
 
@@ -251,10 +255,10 @@ lazy val natchezDoobieLegacy = projectMatrix
   .settings(common :+ (name := "natchez-extras-doobie-legacy"))
   .settings(
     libraryDependencies ++= Seq(
-        "org.tpolecat" %% "natchez-core" % natchezVersion,
-        "org.tpolecat" %% "doobie-core" % doobieLegacyVersion,
-        "org.tpolecat" %% "doobie-h2" % doobieLegacyVersion % Test
-      )
+      "org.tpolecat" %% "natchez-core" % natchezVersion,
+      "org.tpolecat" %% "doobie-core" % doobieLegacyVersion,
+      "org.tpolecat" %% "doobie-h2" % doobieLegacyVersion % Test
+    )
   )
   .dependsOn(core)
 
@@ -283,9 +287,9 @@ lazy val datadogMetrics = projectMatrix
   .dependsOn(metricsCommon)
   .settings(
     libraryDependencies ++= Seq(
-        "co.fs2" %% "fs2-core" % fs2Version,
-        "co.fs2" %% "fs2-io" % fs2Version
-      )
+      "co.fs2" %% "fs2-core" % fs2Version,
+      "co.fs2" %% "fs2-io" % fs2Version
+    )
   )
 
 lazy val ce3Utils = projectMatrix
@@ -328,18 +332,18 @@ lazy val docs = project
     micrositeImgDirectory := (Compile / resourceDirectory).value / "microsite" / "img",
     micrositePalette := micrositePalette.value ++ Map("brand-primary" -> "#632CA6"),
     mdocVariables := Map(
-        "VERSION" -> version.value.takeWhile(_ != '-'),
-        "LOG4CATSVERSION" -> log4catsVersion,
-        "HTTP4SVERSION" -> http4sStableVersion
-      ),
+      "VERSION" -> version.value.takeWhile(_ != '-'),
+      "LOG4CATSVERSION" -> log4catsVersion,
+      "HTTP4SVERSION" -> http4sStableVersion
+    ),
     micrositePushSiteWith := GHPagesPlugin,
     micrositeGitterChannel := false,
     libraryDependencies ++= Seq(
-        "org.http4s" %% "http4s-blaze-client" % "0.23.12",
-        "org.http4s" %% "http4s-blaze-server" % "0.23.12",
-        "org.tpolecat" %% "doobie-postgres" % doobieVersion,
-        "org.typelevel" %% "log4cats-slf4j" % log4catsVersion
-      )
+      "org.http4s" %% "http4s-blaze-client" % "0.23.12",
+      "org.http4s" %% "http4s-blaze-server" % "0.23.12",
+      "org.tpolecat" %% "doobie-postgres" % doobieVersion,
+      "org.typelevel" %% "log4cats-slf4j" % log4catsVersion
+    )
   )
 
 lazy val root = (project in file("."))

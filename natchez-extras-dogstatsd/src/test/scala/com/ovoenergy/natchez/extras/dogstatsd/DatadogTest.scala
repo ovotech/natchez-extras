@@ -1,5 +1,7 @@
 package com.ovoenergy.natchez.extras.dogstatsd
 
+import java.nio.charset.StandardCharsets.UTF_8
+
 import com.comcast.ip4s.{IpAddress, Port, SocketAddress}
 import com.ovoenergy.natchez.extras.dogstatsd.Dogstatsd._
 import com.ovoenergy.natchez.extras.dogstatsd.Events.{AlertType, Event, Priority}
@@ -7,8 +9,6 @@ import com.ovoenergy.natchez.extras.metrics.Metrics.Metric
 import munit.ScalaCheckSuite
 import org.scalacheck.Gen.mapOf
 import org.scalacheck.{Arbitrary, Gen, Prop}
-
-import java.nio.charset.StandardCharsets.UTF_8
 
 class DatadogTest extends ScalaCheckSuite {
 

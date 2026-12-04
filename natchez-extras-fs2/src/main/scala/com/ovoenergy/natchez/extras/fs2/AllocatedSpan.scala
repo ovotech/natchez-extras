@@ -1,5 +1,7 @@
 package com.ovoenergy.natchez.extras.fs2
 
+import java.net.URI
+
 import cats.Traverse
 import cats.effect.kernel.MonadCancel
 import cats.effect.std.Queue
@@ -7,10 +9,7 @@ import cats.effect.{Concurrent, Resource}
 import cats.syntax.flatMap._
 import cats.syntax.functor._
 import fs2.{Pipe, Stream}
-import natchez.{Kernel, Span, TraceValue}
-
-import java.net.URI
-import natchez.Tags
+import natchez.{Kernel, Span, Tags, TraceValue}
 
 /**
  * A Natchez span that has been pre-allocated and will stay open

@@ -1,16 +1,16 @@
 package com.ovoenergy.natchez.extras.doobie
 
+import java.sql.{Connection, PreparedStatement, ResultSet}
+
 import cats.data.Kleisli
 import cats.effect.Async
 import cats.implicits.catsSyntaxFlatMapOps
 import com.ovoenergy.natchez.extras.core.Config
 import com.ovoenergy.natchez.extras.core.Config.ServiceAndResource
 import doobie.util.log.LogHandler
-import doobie.{KleisliInterpreter, WeakAsync}
 import doobie.util.transactor.Transactor
+import doobie.{KleisliInterpreter, WeakAsync}
 import natchez.{Span, Trace}
-
-import java.sql.{Connection, PreparedStatement, ResultSet}
 
 object TracedTransactor {
   private val DefaultResourceName = "db.execute"

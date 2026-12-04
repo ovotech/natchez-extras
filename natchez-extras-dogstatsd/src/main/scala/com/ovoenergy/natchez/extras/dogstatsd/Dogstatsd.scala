@@ -1,5 +1,7 @@
 package com.ovoenergy.natchez.extras.dogstatsd
 
+import java.nio.charset.StandardCharsets.UTF_8
+
 import cats.effect.Resource
 import com.comcast.ip4s.{IpAddress, SocketAddress}
 import com.ovoenergy.natchez.extras.dogstatsd.Events.Event
@@ -7,8 +9,6 @@ import com.ovoenergy.natchez.extras.metrics.Metrics
 import com.ovoenergy.natchez.extras.metrics.Metrics.Metric
 import fs2.Chunk.array
 import fs2.io.net.{Datagram, DatagramSocket, Network}
-
-import java.nio.charset.StandardCharsets.UTF_8
 
 object Dogstatsd {
 

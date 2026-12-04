@@ -6,8 +6,8 @@ import cats.effect.kernel.{Concurrent, Ref}
 import cats.effect.std.Queue
 import cats.syntax.apply._
 import cats.syntax.flatMap._
-import org.http4s.client.Client
 import org.http4s.{Request, Response}
+import org.http4s.client.Client
 
 trait TestClient[F[_]] {
   def respondWith(resp: F[Response[F]]): F[Unit]

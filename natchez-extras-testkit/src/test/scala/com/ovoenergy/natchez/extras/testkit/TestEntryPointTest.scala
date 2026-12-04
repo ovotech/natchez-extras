@@ -1,13 +1,13 @@
 package com.ovoenergy.natchez.extras.testkit
 
+import java.time.Instant.EPOCH
+
 import cats.effect.IO
 import cats.effect.kernel.Resource.ExitCase.Succeeded
 import com.ovoenergy.natchez.extras.testkit.TestEntryPoint.CompletedSpan
 import munit.CatsEffectSuite
 import natchez.{Kernel, TraceValue}
 import org.typelevel.ci.CIStringSyntax
-
-import java.time.Instant.EPOCH
 
 class TestEntryPointTest extends CatsEffectSuite {
 

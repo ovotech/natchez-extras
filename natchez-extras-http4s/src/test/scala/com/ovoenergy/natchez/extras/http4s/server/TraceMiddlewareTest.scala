@@ -7,8 +7,8 @@ import com.ovoenergy.natchez.extras.testkit.TestEntryPoint
 import fs2._
 import munit.CatsEffectSuite
 import natchez.{Span, TraceValue}
-import org.http4s.Status._
 import org.http4s._
+import org.http4s.Status._
 import org.http4s.headers._
 import org.http4s.syntax.literals._
 

@@ -1,8 +1,8 @@
 package com.ovoenergy.natchez.extras.datadog.headers
 
 import cats.syntax.invariant._
-import HeaderInstances._
-import com.ovoenergy.natchez.extras.datadog.data.UnsignedLong
+import com.ovoenergy.natchez.extras.datadog.data.{Radix, SpanId, TraceId}
+import com.ovoenergy.natchez.extras.datadog.headers.HeaderInstances._
 import org.typelevel.ci._
 
 /**
@@ -11,38 +11,31 @@ import org.typelevel.ci._
  */
 object TraceHeaders {
 
-  case class `X-Span-Id`(value: UnsignedLong)
-
-  object `X-Span-Id` {
-    implicit val header: SingleHeader[`X-Span-Id`] =
-      unsignedLong(ci"X-Span-Id", radix = 10).imap(`X-Span-Id`.apply)(_.value)
-  }
-
-  case class `X-Trace-Id`(value: UnsignedLong)
+  case class `X-Trace-Id`(value: TraceId)
 
   object `X-Trace-Id` {
     implicit val header: SingleHeader[`X-Trace-Id`] =
-      unsignedLong(ci"X-Trace-Id", radix = 10).imap(`X-Trace-Id`.apply)(_.value)
+      traceId(ci"X-Trace-Id", radix = Radix.Decimal).imap(`X-Trace-Id`.apply)(_.value)
   }
 
-  case class `X-Parent-Id`(value: UnsignedLong)
+  case class `X-Parent-Id`(value: SpanId)
 
   object `X-Parent-Id` {
     implicit val header: SingleHeader[`X-Parent-Id`] =
-      unsignedLong(ci"X-Parent-Id", radix = 10).imap(`X-Parent-Id`.apply)(_.value)
+      spanId(ci"X-Parent-Id", radix = Radix.Decimal).imap(`X-Parent-Id`.apply)(_.value)
   }
 
-  case class `X-B3-Span-Id`(value: UnsignedLong)
+  case class `X-B3-SpanId`(value: SpanId)
 
-  object `X-B3-Span-Id` {
-    implicit val header: SingleHeader[`X-B3-Span-Id`] =
-      unsignedLong(ci"X-B3-Span-Id", radix = 16).imap(`X-B3-Span-Id`.apply)(_.value).transform(_.take(16))
+  object `X-B3-SpanId` {
+    implicit val header: SingleHeader[`X-B3-SpanId`] =
+      spanId(ci"X-B3-SpanId", radix = Radix.Hex).imap(`X-B3-SpanId`.apply)(_.value)
   }
 
-  case class `X-B3-Trace-Id`(value: UnsignedLong)
+  case class `X-B3-TraceId`(value: TraceId)
 
-  object `X-B3-Trace-Id` {
-    implicit val header: SingleHeader[`X-B3-Trace-Id`] =
-      unsignedLong(ci"X-B3-Trace-Id", radix = 16).imap(`X-B3-Trace-Id`.apply)(_.value).transform(_.take(16))
+  object `X-B3-TraceId` {
+    implicit val header: SingleHeader[`X-B3-TraceId`] =
+      traceId(ci"X-B3-TraceId", radix = Radix.Hex).imap(`X-B3-TraceId`.apply)(_.value)
   }
 }

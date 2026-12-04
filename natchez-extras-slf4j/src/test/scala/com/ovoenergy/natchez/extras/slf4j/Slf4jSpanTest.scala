@@ -1,10 +1,10 @@
 package com.ovoenergy.natchez.extras.slf4j
 
 import cats.effect.{Concurrent, IO}
+import com.github.valfirst.slf4jtest.{LoggingEvent, TestLoggerFactory}
 import munit.CatsEffectSuite
 import natchez.Kernel
 import org.typelevel.ci.CIStringSyntax
-import com.github.valfirst.slf4jtest.{LoggingEvent, TestLoggerFactory}
 
 import scala.concurrent.duration.DurationInt
 import scala.jdk.CollectionConverters._

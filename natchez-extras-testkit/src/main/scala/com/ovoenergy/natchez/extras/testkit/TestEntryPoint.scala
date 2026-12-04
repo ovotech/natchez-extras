@@ -1,15 +1,14 @@
 package com.ovoenergy.natchez.extras.testkit
 
+import java.net.URI
+import java.time.Instant
+
 import cats.effect.kernel.Resource.ExitCase
 import cats.effect.{Clock, Ref, Resource, Sync}
 import cats.syntax.flatMap._
 import cats.syntax.functor._
 import com.ovoenergy.natchez.extras.testkit.TestEntryPoint.CompletedSpan
-import natchez.{EntryPoint, Kernel, Span, TraceValue}
-
-import java.net.URI
-import java.time.Instant
-import natchez.Tags
+import natchez.{EntryPoint, Kernel, Span, Tags, TraceValue}
 
 /**
  * Test implementation of Natchez that is backed by a Ref
