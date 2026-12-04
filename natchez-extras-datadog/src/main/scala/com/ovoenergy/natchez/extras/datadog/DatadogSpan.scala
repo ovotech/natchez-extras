@@ -1,5 +1,7 @@
 package com.ovoenergy.natchez.extras.datadog
 
+import java.net.URI
+
 import cats.Monad
 import cats.effect.kernel.Async
 import cats.effect.kernel.Resource.ExitCase
@@ -11,10 +13,7 @@ import cats.syntax.functor._
 import cats.syntax.traverse._
 import com.ovoenergy.natchez.extras.datadog.DatadogSpan.SpanNames
 import natchez.TraceValue.{BooleanValue, NumberValue, StringValue}
-import natchez.{Kernel, Span, TraceValue}
-
-import java.net.URI
-import natchez.Tags
+import natchez.{Kernel, Span, Tags, TraceValue}
 
 /**
  * Models an in-progress span we'll eventually send to Datadog.

@@ -1,11 +1,10 @@
 package com.ovoenergy.natchez.extras.combine.ce3
 
-import natchez.{Kernel, Span, Trace, TraceValue}
-import cats.effect.{IO, IOLocal, MonadCancel}
-
 import java.net.URI
-import cats.effect.Resource
+
+import cats.effect.{IO, IOLocal, MonadCancel, Resource}
 import cats.~>
+import natchez.{Kernel, Span, Trace, TraceValue}
 
 class IOLocalTrace(private val local: IOLocal[Span[IO]]) extends Trace[IO] {
 

@@ -1,7 +1,7 @@
 package com.ovoenergy.natchez.extras.datadog.data
 
-import munit.CatsEffectSuite
 import cats.effect.IO
+import munit.CatsEffectSuite
 
 class UnsignedBigIntTest extends CatsEffectSuite {
   val traceId64Bit = TraceId.fromString("18446744073709551615", Radix.Decimal).toOption.get

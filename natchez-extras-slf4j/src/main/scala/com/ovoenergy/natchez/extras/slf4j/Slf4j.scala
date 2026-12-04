@@ -2,8 +2,8 @@ package com.ovoenergy.natchez.extras.slf4j
 
 import cats.MonadError
 import cats.effect.{Resource, Sync}
-import natchez.{EntryPoint, Kernel, Span}
 import cats.syntax.functor._
+import natchez.{EntryPoint, Kernel, Span}
 
 object Slf4j {
 

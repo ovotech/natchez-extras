@@ -1,5 +1,7 @@
 package com.ovoenergy.natchez.extras.doobie
 
+import java.net.URI
+
 import cats.effect.{IO, Ref, Resource, SyncIO}
 import cats.syntax.flatMap._
 import com.ovoenergy.natchez.extras.doobie.TracedTransactor.Traced
@@ -7,11 +9,9 @@ import doobie.h2.H2Transactor.newH2Transactor
 import doobie.implicits._
 import doobie.util.transactor.Transactor
 import munit.CatsEffectSuite
-import natchez.{Kernel, Span, TraceValue}
+import natchez.{Kernel, Span, Tags, TraceValue}
 
-import java.net.URI
 import scala.concurrent.ExecutionContext.global
-import natchez.Tags
 
 class TracedTransactorTest extends CatsEffectSuite {
 

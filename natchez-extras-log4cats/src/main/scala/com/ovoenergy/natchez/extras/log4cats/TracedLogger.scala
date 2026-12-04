@@ -5,8 +5,8 @@ import cats.data.Kleisli
 import cats.effect.Sync
 import cats.syntax.flatMap._
 import cats.syntax.functor._
-import org.typelevel.log4cats.SelfAwareStructuredLogger
 import natchez.{Kernel, Span, Trace}
+import org.typelevel.log4cats.SelfAwareStructuredLogger
 
 object TracedLogger {
 

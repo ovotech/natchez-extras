@@ -1,11 +1,9 @@
 package com.ovoenergy.natchez.extras.datadog.headers
 
 import cats.syntax.invariant._
-import HeaderInstances._
+import com.ovoenergy.natchez.extras.datadog.data.{Radix, SpanId, TraceId}
+import com.ovoenergy.natchez.extras.datadog.headers.HeaderInstances._
 import org.typelevel.ci._
-import com.ovoenergy.natchez.extras.datadog.data.SpanId
-import com.ovoenergy.natchez.extras.datadog.data.TraceId
-import com.ovoenergy.natchez.extras.datadog.data.Radix
 
 /**
  * Here we explicitly model each of the headers we use to propagate traces,

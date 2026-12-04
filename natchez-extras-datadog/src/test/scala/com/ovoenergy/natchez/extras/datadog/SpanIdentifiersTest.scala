@@ -2,11 +2,10 @@ package com.ovoenergy.natchez.extras.datadog
 
 import cats.effect.IO
 import com.ovoenergy.natchez.extras.datadog.SpanIdentifiers._
-import com.ovoenergy.natchez.extras.datadog.data.{SpanId, TraceId}
+import com.ovoenergy.natchez.extras.datadog.data.{Radix, SpanId, TraceId}
 import munit.CatsEffectSuite
 import natchez.Kernel
 import org.typelevel.ci._
-import com.ovoenergy.natchez.extras.datadog.data.Radix
 
 class SpanIdentifiersTest extends CatsEffectSuite {
 

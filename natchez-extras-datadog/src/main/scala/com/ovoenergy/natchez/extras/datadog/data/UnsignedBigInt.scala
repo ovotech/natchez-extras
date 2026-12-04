@@ -1,10 +1,10 @@
 package com.ovoenergy.natchez.extras.datadog.data
 
-import cats.syntax.either._
-import scala.util.Random
 import cats.effect.Sync
-import io.circe.Decoder
-import io.circe.Encoder
+import cats.syntax.either._
+import io.circe.{Decoder, Encoder}
+
+import scala.util.Random
 
 sealed trait UnsignedBigInt {
   def value: BigInt = bigInt
