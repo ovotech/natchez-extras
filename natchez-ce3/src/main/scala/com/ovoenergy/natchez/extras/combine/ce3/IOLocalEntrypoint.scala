@@ -1,8 +1,8 @@
 package com.ovoenergy.natchez.extras.combine.ce3
 
-import natchez.{EntryPoint, Kernel, Span}
 import cats.effect.{IO, IOLocal, Resource}
 import cats.implicits._
+import natchez.{EntryPoint, Kernel, Span}
 
 class IOLocalEntrypoint(private val ep: EntryPoint[IO], private val local: IOLocal[Span[IO]])
     extends EntryPoint[IO] {

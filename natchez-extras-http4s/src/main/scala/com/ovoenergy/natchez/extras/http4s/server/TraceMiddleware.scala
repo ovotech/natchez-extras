@@ -2,13 +2,12 @@ package com.ovoenergy.natchez.extras.http4s.server
 
 import cats.data.Kleisli
 import cats.effect.Sync
-import cats.~>
-import natchez._
-import org.http4s._
 import cats.syntax.flatMap._
 import cats.syntax.functor._
+import cats.~>
 import com.ovoenergy.natchez.extras.http4s.Configuration
-import org.http4s.Uri
+import natchez._
+import org.http4s.{Uri, _}
 
 object TraceMiddleware {
 

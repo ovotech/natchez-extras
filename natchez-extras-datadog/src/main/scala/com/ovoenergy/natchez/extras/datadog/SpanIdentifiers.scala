@@ -1,17 +1,17 @@
 package com.ovoenergy.natchez.extras.datadog
 
+import java.util.UUID
+
 import cats.effect.Sync
 import cats.syntax.applicative._
 import cats.syntax.apply._
-import cats.syntax.functor._
 import cats.syntax.flatMap._
+import cats.syntax.functor._
 import com.ovoenergy.natchez.extras.datadog.data.{Radix, SpanId, TraceId}
 import com.ovoenergy.natchez.extras.datadog.headers.TraceHeaders._
 import natchez.Kernel
 import org.http4s.Headers
 import org.typelevel.ci._
-
-import java.util.UUID
 
 case class SpanIdentifiers(
   traceId: TraceId,

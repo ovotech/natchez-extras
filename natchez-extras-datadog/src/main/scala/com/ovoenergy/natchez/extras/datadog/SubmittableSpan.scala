@@ -5,11 +5,11 @@ import cats.effect.Clock
 import cats.effect.kernel.Resource.ExitCase
 import cats.syntax.apply._
 import com.ovoenergy.natchez.extras.datadog.DatadogTags.{forThrowable, SpanType}
+import com.ovoenergy.natchez.extras.datadog.data.UnsignedBigInt
 import io.circe.Encoder.encodeString
 import io.circe.{Decoder, Encoder}
 import natchez.TraceValue
 import natchez.TraceValue.StringValue
-import com.ovoenergy.natchez.extras.datadog.data.UnsignedBigInt
 
 /**
  * This is the type we need to send to the Datadog agent

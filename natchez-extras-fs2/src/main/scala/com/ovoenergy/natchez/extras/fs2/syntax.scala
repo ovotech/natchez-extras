@@ -2,10 +2,10 @@ package com.ovoenergy.natchez.extras.fs2
 
 import cats.data.Kleisli
 import cats.effect.Sync
+import cats.syntax.traverse._
 import com.ovoenergy.natchez.extras.fs2.AllocatedSpan.Traced
 import fs2.Stream
 import natchez.Span
-import cats.syntax.traverse._
 
 object syntax {
 

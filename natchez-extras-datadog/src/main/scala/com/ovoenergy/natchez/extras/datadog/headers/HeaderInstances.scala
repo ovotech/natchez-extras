@@ -2,12 +2,10 @@ package com.ovoenergy.natchez.extras.datadog.headers
 
 import cats.Invariant
 import cats.syntax.either._
+import com.ovoenergy.natchez.extras.datadog.data.{Radix, SpanId, TraceId}
 import org.http4s.Header.Single
 import org.http4s.{Header, ParseFailure}
 import org.typelevel.ci.CIString
-import com.ovoenergy.natchez.extras.datadog.data.TraceId
-import com.ovoenergy.natchez.extras.datadog.data.SpanId
-import com.ovoenergy.natchez.extras.datadog.data.Radix
 
 /**
  * Some additional instances for HTTP4s headers

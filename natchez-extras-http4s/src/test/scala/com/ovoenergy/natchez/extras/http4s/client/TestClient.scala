@@ -3,8 +3,8 @@ package com.ovoenergy.natchez.extras.http4s.client
 import cats.data.Kleisli
 import cats.effect.{Async, Ref}
 import cats.syntax.functor._
-import org.http4s.client.Client
 import org.http4s.{Request, Response}
+import org.http4s.client.Client
 
 trait TestClient[F[_]] {
   def requests: F[List[Request[F]]]

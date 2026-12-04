@@ -6,8 +6,9 @@ import com.ovoenergy.natchez.extras.testkit.TestEntryPoint
 import fs2.Stream
 import munit.CatsEffectSuite
 
-import java.util.UUID
 import scala.concurrent.duration._
+
+import java.util.UUID
 
 class AllocatedSpanTest extends CatsEffectSuite {
 
