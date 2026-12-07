@@ -42,10 +42,6 @@ object UnsignedBigInt {
 
   // This type is used to send the upper 64 bits of a 128 bit trace id
   case class Upper64Bit(value: BigInt) extends AnyVal
-  // object Upper64Bit {
-  //   implicit val encoder: Encoder[Upper64Bit] = Encoder.encodeLong.contramap(_.value)
-  //   implicit val decoder: Decoder[Upper64Bit] = Decoder.decodeLong.map(Upper64Bit.apply)
-  // }
 }
 
 sealed abstract class Radix(val value: Int) {}
