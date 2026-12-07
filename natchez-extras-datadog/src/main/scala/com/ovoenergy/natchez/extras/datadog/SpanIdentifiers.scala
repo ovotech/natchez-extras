@@ -66,7 +66,6 @@ object SpanIdentifiers {
    * partial data (i.e. just a trace token) is still useful to us
    */
   def fromKernel[F[_]: Sync](rawKernel: Kernel): F[SpanIdentifiers] = {
-    println(rawKernel)
     val headers = Headers(rawKernel.toHeaders.map { case (k, v) => k.toString -> v }.toSeq)
     for {
       traceId <- traceIdFrom(headers)

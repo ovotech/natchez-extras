@@ -229,8 +229,6 @@ class DatadogTest extends CatsEffectSuite {
       )
       spans <- res.flatTraverse(_.as[List[List[SubmittableSpan]]]).map(_.flatten)
     } yield {
-      println(traceId.toLower64Bit.value)
-      println(traceId.toUpper64Bit.value)
       assertEquals(spans.head.traceId, traceId.toLower64Bit)
       assertEquals(spans.head.meta.get("_dd.p.tid"), Some(traceId.toUpper64Bit.value.toString(10)))
     }
